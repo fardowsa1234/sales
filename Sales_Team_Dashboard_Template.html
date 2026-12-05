@@ -1,0 +1,130 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Sales Team Dashboard</title>
+<style>
+:root{--bg:#f2f8fb;--pn:#fff;--p2:#f8fbfd;--ink:#15171a;--mu:#68707d;--ln:#d6e3ec;--ac:#009fd3;--a2:#0069a8;--sb:#06354e;--gd:#0a8f62;--wn:#d18a00;--bd:#c84545;--tg:#e8f3ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1a22;--pn:#16262f;--p2:#1b2e39;--ink:#e8eef2;--mu:#9db0bc;--ln:#2a4150;--tg:#1d3a4d;--a2:#5cc3ee}}
+:root[data-theme=dark]{--bg:#0e1a22;--pn:#16262f;--p2:#1b2e39;--ink:#e8eef2;--mu:#9db0bc;--ln:#2a4150;--tg:#1d3a4d;--a2:#5cc3ee}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;background:var(--bg);color:var(--ink);font:14px "Segoe UI",Arial,sans-serif}
+.app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+aside{background:linear-gradient(180deg,#074765,#052b42 60%,#061d31);color:#fff;padding:18px 14px;position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto}
+.brand{display:flex;gap:10px;align-items:center;padding-bottom:14px;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,.14)}.mk{width:42px;height:42px;border-radius:50%;background:#fff;color:#074765;display:grid;place-items:center;font-weight:900;font-size:18px;flex:none}.brand b{display:block;font-size:14px}.brand small{color:#b9d4e2;font-size:11px}
+nav{display:grid;gap:4px}nav button{border:0;border-radius:8px;background:none;color:#eef3f7;text-align:left;padding:10px 12px;font:inherit;font-weight:700;cursor:pointer}nav button:hover,nav button.on{background:rgba(255,255,255,.14)}
+.src{margin-top:16px;border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:10px;color:#b9d4e2;font-size:11px;line-height:1.5}
+main{padding:20px;min-width:0}.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}h1{margin:0;font-size:clamp(22px,4vw,32px)}.sub{color:var(--mu);margin:4px 0 0}
+.pill{border:1px solid var(--ln);background:var(--pn);border-radius:99px;padding:7px 11px;color:var(--mu);font-size:12px}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}.c{grid-column:span 3;background:var(--pn);border:1px solid var(--ln);border-radius:9px;padding:14px;min-width:0}.c.h{grid-column:span 6}.c.f{grid-column:1/-1}
+.k{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}.m{font-size:clamp(24px,3vw,34px);font-weight:900;margin:8px 0 2px}.n{color:var(--mu);font-size:12px}
+h2{font-size:15px;margin:0 0 10px}.tg{display:inline-block;border-radius:99px;padding:3px 8px;font-size:11px;font-weight:800;background:var(--tg);color:var(--a2);white-space:nowrap}.tg.good{background:#e3f6ee;color:var(--gd)}.tg.warn{background:#fff3d8;color:var(--wn)}.tg.bad{background:#fbe5e5;color:var(--bd)}
+.row{display:grid;grid-template-columns:minmax(80px,1fr) 2fr auto;gap:8px;align-items:center;font-size:12px;margin:7px 0}.tr{height:9px;background:var(--ln);border-radius:9px;overflow:hidden}.tr i{display:block;height:100%;background:var(--ac)}
+.tw{overflow:auto;max-height:520px;border:1px solid var(--ln);border-radius:8px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:9px 10px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}th{position:sticky;top:0;background:#26313d;color:#fff;font-size:10px;text-transform:uppercase}td.r,th.r{text-align:right;white-space:nowrap}tbody tr:nth-child(even){background:var(--p2)}
+.it{border:1px solid var(--ln);border-left:4px solid var(--ac);border-radius:8px;padding:9px;margin:7px 0;background:var(--p2);font-size:12px}.it.bad{border-left-color:var(--bd)}.it.warn{border-left-color:var(--wn)}
+.ct{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.ct input,.ct select,.ct button{font:inherit;border:1px solid var(--ln);border-radius:8px;padding:8px 10px;background:var(--pn);color:var(--ink)}.ct button{cursor:pointer;font-weight:700;color:var(--a2)}.ct .w{flex:1;min-width:140px}
+.mo{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.mo div{border:1px solid var(--ln);border-radius:8px;padding:8px;text-align:center;font-size:12px}.mo .y{background:#e3f6ee;color:var(--gd);font-weight:800}.mo .x{background:#fbe5e5;color:var(--bd)}
+.v{display:none}.v.on{display:block}
+@media(max-width:860px){.app{grid-template-columns:1fr}aside{position:static;max-height:none}nav{grid-template-columns:repeat(2,1fr)}.c,.c.h{grid-column:1/-1}.mo{grid-template-columns:repeat(4,1fr)}}
+@media print{aside,.ct{display:none}.app{display:block}}
+</style></head><body><div class="app">
+<aside><div class="brand"><div class="mk">C</div><div><b>Company Name</b><small>Sales Team Dashboard</small></div></div>
+<nav id="nav"></nav><div class="src"><b>Template</b><br>Quotations, projects and invoices are filled in from the data arrays at the top of the script. Meetings, reports, marketing and goals are saved in this browser.</div></aside>
+<main><div class="top"><div><h1 id="t"></h1><p class="sub" id="s"></p></div><div><span class="pill" id="d"></span> <button class="pill" onclick="print()">Print</button></div></div><div id="vw"></div></main></div>
+<script>
+/* ===== TEMPLATE DATA: add your own rows below (all empty by default) =====
+Q  quotations: [0, no, "country code", "client", "project", "YYYY-MM-DD", value, "W" won | "L" lost | "O" open]
+P  projects:   [ref, "project", "client", "location", "agreement date", "ETD", "ETA", production 0|1|2, design received 0|1, contract value]
+I  invoices:   ["invoice no", "issued date", "client", "project", "purpose", amount, "paid date or empty", project ref]
+PX project detail keyed by ref: {"1":[area m2, rate $/m2, "shell plan date", "order no", "mfg drawings status", "setting drawings date", "checklist status", "made in"]}
+*/
+const Q=[],P=[],I=[],PX={};
+const TODAY=new Date(),iso=d=>d.toISOString().slice(0,10),T0=iso(TODAY);
+const $=s=>document.querySelector(s),usd=n=>n==null?"–":"$"+Math.round(n).toLocaleString("en-US"),dd=s=>s?new Date(s).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"2-digit"}):"–";
+const dy=s=>Math.round((new Date(s)-new Date(T0))/864e5),sum=a=>a.reduce((x,y)=>x+y,0),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ST=(()=>{try{return localStorage}catch(e){return{getItem(){return null},setItem(){}}}})();
+const ld=(k,f)=>{try{return JSON.parse(ST.getItem("kk_"+k))??f}catch(e){return f}},sv=(k,v)=>{try{ST.setItem("kk_"+k,JSON.stringify(v))}catch(e){}};
+const QN={W:"Won",L:"Lost",O:"Open"},QT={W:"good",L:"bad",O:"warn"};
+// derived data
+const inv=I.map(([no,dt,cl,pj,pu,am,pd,rf])=>({no,dt,cl,pj,pu,am,pd,rf,doc:/L\/C|IDF/.test(pu),days:Math.round((new Date(pd||T0)-new Date(dt))/864e5)}));
+const proj=P.map(([rf,pj,cl,lc,ag,etd,eta,pr,dr,val])=>{let s=eta&&eta<=T0?"5 Arrived":etd&&etd<=T0?"4 In transit":(etd||pr==2)?"3 Ready to ship":dr?"2 In production":"1 Checklists";
+ const mine=inv.filter(i=>i.rf==rf&&!i.doc);return{rf,pj,cl,lc,ag,etd,eta,val,s,bil:sum(mine.map(i=>i.am)),col:sum(mine.filter(i=>i.pd).map(i=>i.am))}});
+const pay=inv.filter(i=>!i.doc),unp=pay.filter(i=>!i.pd),bill=sum(pay.map(i=>i.am)),coll=sum(pay.filter(i=>i.pd).map(i=>i.am));
+const q=Q.map(([m,n,cc,cl,pj,dt,v,st])=>({m,n,cc,cl,pj,dt,v,st}));
+const qs=k=>q.filter(x=>x.st==k),qv=k=>sum(qs(k).map(x=>x.v));
+let TGT=ld("tgt",0);const YR=T0.slice(0,4);
+const signed=proj.filter(p=>p.ag&&p.ag.startsWith(YR));
+const sm=[...Array(12)].map((_,i)=>signed.filter(p=>+p.ag.slice(5,7)==i+1).length);
+const sv26=sum(signed.map(p=>p.val||0)),unpr=signed.filter(p=>p.val==null).length;
+// log views
+const L={meet:{n:"Meetings & appointments",s:"Client meetings, site visits and internal calls.",ty:["Client meeting","Site visit","Invoice follow-up","Quotation follow-up","Internal","HQ / KKV call"],lb:"Venue / attendees"},
+rep:{n:"Reports",s:"Site progress, sales, daily, weekly reports and meeting notes.",ty:["Site progress","Sales report","Daily report","Weekly report","Meeting notes"],lb:"Link or notes"},
+mkt:{n:"Marketing",s:"Events, partnerships and business trips.",ty:["Event","Partnership","Business trip"],lb:"Details / outcome"},
+goal:{n:"Goals & annual targets",s:"Your own goals alongside the sales target.",ty:["Goal","Annual target","Quarterly milestone"],lb:"Target / progress"}};
+const pc=(a,b)=>b?Math.round(a/b*100):0;
+const bar=(a,b,t)=>`<div class="row"><span>${esc(a)}</span><div class="tr"><i style="width:${Math.min(100,b||0)}%"></i></div><b>${t}</b></div>`;
+const kpi=(k,m,n,sp=3)=>`<div class="c" style="grid-column:span ${sp}"><div class="k">${k}</div><div class="m">${m}</div><div class="n">${n}</div></div>`;
+const tbl=(h,rows)=>`<div class="tw"><table><thead><tr>${h.map(x=>`<th class="${x[1]||""}">${x[0]}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+const tg=(t,c)=>`<span class="tg ${c||""}">${esc(t)}</span>`;
+function logView(k){const o=L[k],a=ld(k,[]).sort((x,y)=>y.d.localeCompare(x.d));let x="";
+ if(k=="meet"){const u=ld("cal","");x+=`<div class="ct"><input class="w" id="cal" placeholder="Paste your company calendar link (Outlook / Google)" value="${esc(u)}"><button onclick="sv('cal',$('#cal').value);go('meet')">Save</button><button onclick="u=$('#cal').value;u&&open(u,'_blank','noopener')">Open company calendar</button></div><div class="it warn">A live calendar feed needs a connected calendar. Until then, log meetings here and use the button to jump to the calendar.</div>${remPanel()}${sugg()}`}
+ if(k=="rep"){const c=[["Daily report",1],["Weekly report",7]].map(([t,n])=>{const l=a.find(e=>e.t==t),g=l?-dy(l.d):null;return `<div class="it ${g==null||g>n?"bad":""}"><b>${t}</b>: ${l?"last "+dd(l.d)+" ("+g+" d ago)":"none logged"} ${g==null||g>n?tg("Overdue","bad"):tg("On time","good")}</div>`}).join("");x+=`<div class="c f" style="margin-bottom:12px"><h2>Reporting cadence</h2>${c}</div>`}
+ x+=`<form class="ct" onsubmit="return add('${k}',this)"><input type="date" name="d" value="${T0}" required>${k=='meet'?`<input type='time' name='tm' value='09:00'><select name='r'><option value=''>No reminder</option><option value='0'>Remind: same day</option><option value='1'>Remind: 1 day before</option><option value='2'>Remind: 2 days before</option><option value='7'>Remind: 1 week before</option></select>`:''}<select name="t">${o.ty.map(t=>`<option>${t}</option>`).join("")}</select><input class="w" name="ti" placeholder="Title" required><input class="w" name="n" placeholder="${o.lb}"><button>Add</button></form>`;
+ x+=tbl([["Date"],["Type"],["Title"],[o.lb],[""]],a.map((e,i)=>`<tr><td>${dd(e.d)}${e.tm?' '+e.tm:''}${k=="meet"&&e.d>=T0?" "+tg("Upcoming","good"):""}</td><td>${tg(e.t)}</td><td>${esc(e.ti)}</td><td>${/^https?:/.test(e.n)?`<a href="${esc(e.n)}" target="_blank" rel="noopener">Open link</a>`:esc(e.n)}</td><td>${k=='meet'?`<a href='${ol(e)}' target='_blank' rel='noopener'>+ Outlook</a> `:''}${k=='meet'&&e.r!==undefined&&e.r!==''&&!e.x?`<button onclick='fin(${i})'>Done</button> `:''}<button onclick="del('${k}',${i})">✕</button></td></tr>`));
+ if(!a.length)x+=`<p class="n">Nothing logged yet.</p>`;return x}
+const rf=()=>document.querySelector('#nav .on').click();
+function add(k,f){const a=ld(k,[]),e={d:f.d.value,t:f.t.value,ti:f.ti.value,n:f.n.value};if(f.tm){e.tm=f.tm.value;e.r=f.r.value}a.push(e);sv(k,a);rf();return false}
+const ms=()=>ld('meet',[]).sort((x,y)=>y.d.localeCompare(x.d)),oq=()=>qs('O').slice().sort((a,b)=>b.v-a.v).slice(0,5);
+function fin(i){const a=ms();a[i].x=1;sv('meet',a);rf()}
+function rem(){return ms().map((e,i)=>({e,i})).filter(({e})=>e.r!==undefined&&e.r!==''&&!e.x&&dy(e.d)<=+e.r&&dy(e.d)>=-14)}
+function remList(){return rem().map(({e,i})=>{const n=dy(e.d);return `<div class='it ${n<0?'bad':'warn'}'><b>Reminder:</b> ${esc(e.ti)} · ${esc(e.t)} · ${dd(e.d)} ${e.tm||''} (${n==0?'today':n>0?'in '+n+' d':-n+' d ago'}) <button onclick='fin(${i})'>Done</button></div>`}).join('')}
+function remPanel(){return `<div class='c f' style='margin-bottom:12px'><h2>Reminders</h2>${remList()||'<p class="n">No reminders due.</p>'}<p class='n'>Reminders appear here and on the Overview whenever the dashboard is open. Use “+ Outlook” on an entry to add it to your company calendar, which can alert you outside the dashboard.</p></div>`}
+function sched(t,ti,n){const a=ld('meet',[]);a.push({d:iso(new Date(TODAY.getTime()+864e5)),t,ti,n,tm:'09:00',r:'0'});sv('meet',a);go('meet')}
+function sf(w,j){const x=w?unp[j]:oq()[j];w?sched('Invoice follow-up',x.cl+' · '+x.no,usd(x.am)+' unpaid '+x.days+' days'):sched('Quotation follow-up',x.cl+' · '+x.pj,usd(x.v)+' open quote')}
+function sugg(){return `<div class='c f' style='margin-bottom:12px'><h2>Suggested follow-ups (scheduled for tomorrow 09:00 with a reminder)</h2>${unp.map((i,j)=>`<div class='it bad'>Invoice: ${esc(i.cl)} · ${esc(i.no)} · ${usd(i.am)} · ${i.days} d unpaid <button onclick='sf(1,${j})'>Schedule</button></div>`).join('')}${oq().map((x,j)=>`<div class='it warn'>Quotation: ${esc(x.cl)} · ${esc(x.pj)} · ${usd(x.v)} <button onclick='sf(0,${j})'>Schedule</button></div>`).join('')}</div>`}
+function ol(e){const t=e.tm||'09:00',h=String((+t.slice(0,2)+1)%24).padStart(2,'0')+t.slice(2);return 'https://outlook.office.com/calendar/0/deeplink/compose?subject='+encodeURIComponent(e.t+': '+e.ti)+'&startdt='+e.d+'T'+t+':00&enddt='+e.d+'T'+h+':00'}
+const EV=[]; /* [name,startDate,endDate,venue,country,url] */
+const NW=[]; /* [month,headline,url,tag] */
+function ev(i){const a=ld('mkt',[]);a.push({d:EV[i][1],t:'Event',ti:EV[i][0],n:EV[i][3]});sv('mkt',a);rf()}
+function newsView(){return `<div class='c f' style='margin-bottom:12px'><h2>Industry events</h2>${tbl([['Event'],['Dates'],['Venue'],['Country'],['Status'],['']],EV.map((x,i)=>`<tr><td><a href='${esc(x[5])}' target='_blank' rel='noopener'>${esc(x[0])}</a></td><td>${dd(x[1])} – ${dd(x[2])}</td><td>${esc(x[3])}</td><td>${x[4]}</td><td>${x[1]<=T0&&T0<=x[2]?tg('Happening now','good'):x[2]<T0?tg('Past'):tg('In '+dy(x[1])+' d','warn')}</td><td><button onclick='ev(${i})'>Add to plan</button></td></tr>`))}<p class='n'>Add events to the EV list in the script. “Add to plan” puts the event in your marketing log below.</p></div><div class='c f' style='margin-bottom:12px'><h2>Industry news</h2>${NW.map(x=>`<div class='it'>${tg(x[3],x[3]=='Cost risk'||x[3]=='Policy'?'warn':'')} <b>${x[0]}</b> · ${esc(x[1])} <a href='${esc(x[2])}' target='_blank' rel='noopener'>Source</a></div>`).join('')}<p class='n'>Add headlines to the NW list in the script.</p></div>`}
+function del(k,i){const a=ld(k,[]).sort((x,y)=>y.d.localeCompare(x.d));a.splice(i,1);sv(k,a);rf()}
+function setT(v){TGT=+v||TGT;sv("tgt",TGT);go("plan")}
+const V={
+over:{n:"Sales Overview",s:"Pipeline, delivery, payments and team activity in one view.",r(){const up=ld("meet",[]).filter(e=>e.d>=T0).sort((a,b)=>a.d.localeCompare(b.d))[0],tr=proj.filter(p=>p.s[0]=="4"),old=unp.filter(i=>i.days>60),soon=proj.filter(p=>p.eta>T0&&dy(p.eta)<=30);
+ return `<div class="g">${kpi("Open quotations",usd(qv("O")),qs("O").length+" quotes in play")}${kpi("Signed "+YR+" vs target",pc(sv26,TGT)+"%",usd(sv26)+" of "+usd(TGT))}${kpi("Outstanding payments",usd(sum(unp.map(i=>i.am))),unp.length+" unpaid invoices")}${kpi("In transit",tr.length,soon.length+" arriving within 30 days")}
+ <div class="c h"><h2>Needs attention</h2>${remList()}${old.map(i=>`<div class="it bad">${esc(i.cl)} · ${esc(i.pj)}: ${usd(i.am)} unpaid ${i.days} days</div>`).join("")}${soon.map(p=>`<div class="it warn">${esc(p.pj)} arrives ${dd(p.eta)} (${dy(p.eta)} d)</div>`).join("")}${up?`<div class="it">Next meeting: ${esc(up.ti)} · ${dd(up.d)}</div>`:`<div class="it">No upcoming meetings logged.</div>`}</div>
+ <div class="c h"><h2>Quotation outcome (by value)</h2>${["W","L","O"].map(k=>bar(QN[k],qv(k)/sum(q.map(x=>x.v))*100,usd(qv(k)))).join("")}<p class="n">${qs("W").length} won · ${qs("L").length} lost · ${qs("O").length} open of ${q.length} quotes</p></div></div>`}},
+meet:{n:"Meetings & appointments",s:L.meet.s,r:()=>logView("meet")},
+quote:{n:"Quotations",s:"Quotation and order status: issued, won, lost and open.",r(){const sel=(window.qf||"");
+ const cs={};q.forEach(x=>cs[x.cc]=(cs[x.cc]||0)+x.v);const mx=Math.max(...Object.values(cs));
+ return `<div class="g">${kpi("Quotes issued",q.length,usd(sum(q.map(x=>x.v))))}${kpi("Won",usd(qv("W")),qs("W").length+" quotes",3)}${kpi("Lost",usd(qv("L")),qs("L").length+" quotes",3)}${kpi("Open",usd(qv("O")),qs("O").length+" quotes",3)}
+ <div class="c f"><h2>Quoted value by country</h2>${Object.entries(cs).sort((a,b)=>b[1]-a[1]).map(([k,v])=>bar(k,v/mx*100,usd(v))).join("")}</div>
+ <div class="c f"><div class="ct"><select onchange="qf=this.value;go('quote')"><option value="">All outcomes</option>${["W","L","O"].map(k=>`<option value="${k}" ${sel==k?"selected":""}>${QN[k]}</option>`).join("")}</select></div>${tbl([["#"],["Date"],["Country"],["Client"],["Project"],["Quoted","r"],["Outcome"]],q.filter(x=>!sel||x.st==sel).map(x=>`<tr><td>${x.n}</td><td>${dd(x.dt)}</td><td>${x.cc}</td><td>${esc(x.cl)}</td><td>${esc(x.pj)}</td><td class="r">${usd(x.v)}</td><td>${tg(QN[x.st],QT[x.st])}</td></tr>`))}</div></div>`}},
+proj:{n:"Project status",s:"Delivery stage from the Project Status sheet; billing from the invoice system.",r(){return projView()},r0(){const sg=["1 Checklists","2 In production","3 Ready to ship","4 In transit","5 Arrived"];
+ return `<div class="g"><div class="c f"><h2>Pipeline</h2>${sg.map(s=>{const n=proj.filter(p=>p.s==s).length;return bar(s.slice(2),n/proj.length*100,n)}).join("")}<p class="n">“Arrived” means the ETA has passed; the tracker has no jobsite confirmation.</p></div><div class="c f">${tbl([["Ref"],["Project"],["Client"],["Location"],["Stage"],["ETD"],["ETA"],["Contract","r"],["Invoiced","r"],["Outstanding","r"]],proj.map(p=>`<tr><td>${p.rf}</td><td>${esc(p.pj)}</td><td>${esc(p.cl)}</td><td>${esc(p.lc)}</td><td>${tg(p.s.slice(2),p.s[0]=="4"?"good":p.s[0]<3?"warn":"")}</td><td>${dd(p.etd)}</td><td>${dd(p.eta)}</td><td class="r">${usd(p.val)}</td><td class="r">${usd(p.bil)}</td><td class="r">${p.bil-p.col>0?`<b style="color:var(--bd)">${usd(p.bil-p.col)}</b>`:"–"}</td></tr>`))}</div></div>`}},
+inv:{n:"Invoices & payments",s:"HQ invoice system. L/C and IDF invoices are treated as documents, not payment requests.",r(){const bk=[["0–30",0,30],["31–60",31,60],["61–90",61,90],["90+",91,1e9]],dc=inv.filter(i=>i.doc);
+ return `<div class="g">${kpi("Invoiced",usd(bill),"payment invoices")}${kpi("Collected",usd(coll),pc(coll,bill)+"% collected")}${kpi("Outstanding",`<span style="color:var(--bd)">${usd(bill-coll)}</span>`,unp.length+" invoices")}${kpi("L/C & IDF",usd(sum(dc.map(i=>i.am))),dc.length+" document invoices")}
+ <div class="c h"><h2>Unpaid by age</h2>${bk.map(([l,a,b])=>{const v=sum(unp.filter(i=>i.days>=a&&i.days<=b).map(i=>i.am));return bar(l+" days",v/(bill-coll)*100,usd(v))}).join("")}</div>
+ <div class="c f">${tbl([["Invoice"],["Issued"],["Client"],["Project"],["Purpose"],["Amount","r"],["Status"],["Days","r"]],inv.map(i=>`<tr><td>${esc(i.no)}</td><td>${dd(i.dt)}</td><td>${esc(i.cl)}</td><td>${esc(i.pj)}</td><td>${esc(i.pu)}</td><td class="r">${usd(i.am)}</td><td>${i.pd?tg("Paid "+dd(i.pd),"good"):tg(i.doc?"Not marked paid (L/C, IDF)":"Unpaid","bad")}</td><td class="r">${i.days}</td></tr>`))}</div></div>`}},
+rep:{n:"Reports",s:L.rep.s,r:()=>logView("rep")},
+mkt:{n:"Marketing",s:"Events, partnerships and business trips, plus industry events and news.",r:()=>newsView()+logView("mkt")},
+plan:{n:"Business plan",s:"Annual sales target and goals. Set your annual target below.",r(){const m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],cm=TODAY.getMonth();
+ return `<div class="g">${kpi("Annual target",`<input type="number" value="${TGT}" onchange="setT(this.value)" style="font:inherit;width:100%;border:0;background:none;color:inherit">`,"USD, editable",4)}${kpi("Signed "+YR,usd(sv26),(unpr?unpr+" signed agreements have no price in the tracker":"all priced"),4)}${kpi("Gap to target",usd(Math.max(0,TGT-sv26)),pc(sv26,TGT)+"% achieved",4)}
+ <div class="c f"><h2>Sales signed per month (target 1)</h2><div class="mo">${m.map((x,i)=>`<div class="${sm[i]?"y":i<=cm?"x":""}">${x}<br><b>${sm[i]}</b></div>`).join("")}</div><p class="n">${sm.slice(0,cm+1).filter(Boolean).length} of ${cm+1} months so far have a signed agreement. Based on agreement dates in the Project Status sheet.</p></div>
+ <div class="c f"><h2>Goals</h2>${logView("goal")}</div></div>`}}};
+let PT="sa";
+function pt(k){PT=k;go("proj")}
+function projView(){
+ const T=[["sa","Sales agreement"],["de","Design &amp; engineering"],["pd","Production"],["sh","Shipment"]],sg=["1 Checklists","2 In production","3 Ready to ship","4 In transit","5 Arrived"],
+ H={sa:[["Ref"],["Client"],["Project"],["Location"],["Agreement date"],["Area m²","r"],["Rate $/m²","r"],["Contract","r"],["Invoiced","r"],["Outstanding","r"]],
+ de:[["Ref"],["Project"],["Checklists"],["Shell plan confirmed"],["Manufacturing drawings"],["Setting drawings issued"]],
+ pd:[["Ref"],["Project"],["Order no."],["Made in"],["Production status"]],
+ sh:[["Ref"],["Project"],["Stage"],["ETD"],["ETA"],["Days to ETA","r"]]},
+ D=s=>s?dd(s):"–",
+ rows=proj.map(p=>{const x=PX[p.rf]||[],pp=P.find(r=>r[0]==p.rf),pr=pp[7],o=p.bil-p.col;
+  const C={sa:[p.rf,esc(p.cl),esc(p.pj),esc(p.lc),D(p.ag),x[0]?x[0].toLocaleString("en-US"):"–",x[1]||"–",usd(p.val),usd(p.bil),o>0?`<b style="color:var(--bd)">${usd(o)}</b>`:"–"],
+  de:[p.rf,esc(p.pj),tg(x[6]||"Not recorded",x[6]=="Confirmed"?"good":"warn"),D(x[2]),x[4]?tg(x[4],"good"):"–",x[5]?D(x[5]):tg("Pending","warn")],
+  pd:[p.rf,esc(p.pj),esc(x[3])||"–",esc(x[7])||"–",tg(["Not recorded","Partly completed","Completed"][pr],["warn","warn","good"][pr])],
+  sh:[p.rf,esc(p.pj),tg(p.s.slice(2),p.s[0]=="4"?"good":p.s[0]<3?"warn":""),D(p.etd),D(p.eta),p.eta>T0?dy(p.eta):"–"]}[PT];
+  return "<tr>"+C.map((c,i)=>`<td class="${H[PT][i][1]||""}">${c}</td>`).join("")+"</tr>"});
+ return `<div class="g"><div class="c f"><h2>Pipeline</h2>${sg.map(s=>{const n=proj.filter(p=>p.s==s).length;return bar(s.slice(2),n/proj.length*100,n)}).join("")}<p class="n">“Arrived” means the ETA has passed; the tracker has no jobsite confirmation.</p></div><div class="c f"><div class="ct">${T.map(([k,l])=>`<button onclick="pt('${k}')" style="${k==PT?"background:var(--a2);color:#fff":""}">${l}</button>`).join("")}</div>${tbl(H[PT],rows)}</div></div>`}
+const ORD=["over","meet","quote","proj","inv","rep","mkt","plan"];
+function go(k){if(!V[k])k="over";$("#t").textContent=V[k].n;$("#s").textContent=V[k].s;$("#vw").innerHTML=V[k].r();document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.k==k))}
+$("#nav").innerHTML=ORD.map(k=>`<button data-k="${k}" onclick="go('${k}')">${V[k].n}</button>`).join("");
+$("#d").textContent="As of "+dd(T0);go((location.hash||"").slice(1));
+</script></body></html>
